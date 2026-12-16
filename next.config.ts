@@ -35,8 +35,8 @@ const sikkerhetsheadere = [
   { key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=(), payment=(), usb=()" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   ...(paVercel ? [{ key: "Strict-Transport-Security", value: "max-age=31536000" }] : []),
-  // Et internt verktøy med tilgangskode skal ikke vises i søkemotorer.
-  ...(process.env.ARTSORAKEL_TILGANGSKODE ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
+  // Privat, passordbeskyttet testapp: ingen svar skal i søkemotorer (også filer og API).
+  { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
 ];
 
 const nextConfig: NextConfig = {

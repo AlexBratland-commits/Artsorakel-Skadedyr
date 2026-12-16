@@ -32,14 +32,14 @@ med meldingen *«Artsorakel er ikke ferdig satt opp på serveren …»*.
 ## Del 2 – Legg inn sikkerhetsinnstillingen (5 minutter)
 
 *Settings* → *Environment Variables* → *Add*. Kryss av for *Sensitive* hvis valget finnes.
-`ARTSORAKEL_HEMMELIGHET` er **påkrevd** i Production og Preview. `ARTSORAKEL_TILGANGSKODE` er
-**valgfri**: uten den er appen åpen for alle med lenken, slik de ansatte bruker den i dag.
+`ARTSORAKEL_HEMMELIGHET` og `ARTSORAKEL_TILGANGSKODE` (passordet) er **påkrevd** i Production
+og Preview. Uten passord er hele appen låst. Se [passordbeskyttelse.md](passordbeskyttelse.md).
 
 | Navn | Verdi | Miljø |
 |---|---|---|
 | `ARTSORAKEL_HEMMELIGHET` | En lang, tilfeldig tekst, minst 40 tegn. Lag den med passordgeneratoren i passordbehandleren. Den skal ikke huskes. | Production **og** Preview |
 | `ARTSORAKEL_MAKS_KOSTNAD_PER_DOGN_USD` | Anbefalt: `2` (se «Når appen er åpen» under) | Production **og** Preview |
-| `ARTSORAKEL_TILGANGSKODE` | **Valgfritt – sett den ikke nå.** Settes den senere, må alle skrive inn koden én gang per enhet. | – |
+| `ARTSORAKEL_TILGANGSKODE` | **Påkrevd.** Passordet for appen, minst 12 tegn. Alle logger inn én gang per enhet. | Production **og** Preview |
 
 Ikke endre `OPENROUTER_API_KEY` eller modellinnstillingene.
 
