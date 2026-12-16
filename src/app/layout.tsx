@@ -42,7 +42,13 @@ export const metadata: Metadata = {
     locale: "nb_NO",
     type: "website",
   },
-  robots: { index: true, follow: true },
+  // Privat, passordbeskyttet testapp: skal ikke i søkemotorer.
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: { index: false, follow: false, noimageindex: true },
+  },
 };
 
 export const viewport: Viewport = {
