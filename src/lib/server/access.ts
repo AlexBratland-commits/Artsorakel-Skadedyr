@@ -1,14 +1,15 @@
 import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { erEvalModus } from "./config";
+import { erEvalModus, erVercelDrift } from "./config";
 import { signer, tilfeldigId, verifiser } from "./signing";
 
 /**
- * Tilgangskode for ansatte.
+ * Passord (tilgangskode) for hele appen.
  *
- * Settes ARTSORAKEL_TILGANGSKODE, må alle skrive inn koden én gang per enhet
- * før de kan analysere eller bruke chatten. Uten variabelen er appen åpen,
- * akkurat som før – slik kan den også åpnes for kunder senere.
+ * Settes ARTSORAKEL_TILGANGSKODE, må alle logge inn én gang per enhet før de
+ * kan åpne appen eller bruke API-ene (se src/proxy.ts). I Vercel Production
+ * og Preview er appen LÅST hvis variabelen mangler – den åpnes aldri for alle
+ * ved en feil. Bare lokal utvikling uten variabelen er åpen.
  *
  * Flere koder kan oppgis kommaseparert. Da kan en ny kode innføres før den
  * gamle fjernes. Fjernes en kode, blir alle innlogginger med den ugyldige.
@@ -40,7 +41,9 @@ export function tilgangskoder(): string[] {
 }
 
 export function tilgangKreves(): boolean {
-  return tilgangskoder().length > 0 && !erEvalModus();
+  if (erEvalModus()) return false;
+  // På Vercel kreves alltid passord; mangler det, kan ingen logge inn (låst).
+  return tilgangskoder().length > 0 || erVercelDrift();
 }
 
 function kodeAvtrykk(kode: string): string {

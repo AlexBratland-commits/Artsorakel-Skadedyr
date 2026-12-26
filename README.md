@@ -24,8 +24,9 @@ npm run dev                  # http://localhost:3000
 ```
 
 Lokalt brukes tellere i minnet. I Vercel Production og Preview **kreves** Upstash og
-`ARTSORAKEL_HEMMELIGHET`. Tilgangskoden (`ARTSORAKEL_TILGANGSKODE`) er valgfri.
-Se [.env.example](.env.example).
+`ARTSORAKEL_HEMMELIGHET` og passordet `ARTSORAKEL_TILGANGSKODE` – uten passord er hele
+appen låst der. Se [.env.example](.env.example) og
+[docs/passordbeskyttelse.md](docs/passordbeskyttelse.md).
 
 ## Tester
 

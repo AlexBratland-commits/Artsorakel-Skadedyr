@@ -1,5 +1,17 @@
 # Endringslogg
 
+## Uutgitt – passordbeskyttelse av hele appen
+
+AI, artsbestemmelse, API-integrasjoner og eksisterende design er uendret.
+
+- Ny innloggingsside (`/logg-inn`) i Artsorakels stil, med passordfelt og diskret feilmelding.
+- `src/proxy.ts` kontrollerer sesjonen på serveren for hver forespørsel: sider og filer uten
+  innlogging sendes til innloggingen, API-er (også AI-funksjonene) svarer 401.
+- I Vercel Production og Preview er appen låst hvis `ARTSORAKEL_TILGANGSKODE` mangler.
+- Søkemotorer: `noindex, nofollow` i metadata og som `X-Robots-Tag` på alle svar, og
+  `robots.txt` med `Disallow: /`.
+- Se `docs/passordbeskyttelse.md` for aktivering i Vercel og fjerning av søkeresultater.
+
 ## Uutgitt – stabil chatboble på mobil
 
 - Mobil (under 640 px): chatboblen «Spør Artsorakel» er alltid synlig, rund (52 × 52 px) med

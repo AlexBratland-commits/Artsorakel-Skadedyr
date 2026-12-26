@@ -28,9 +28,11 @@ describe("sikkerhetsheadere (S9)", () => {
     expect(h["Content-Security-Policy"]).toContain("upgrade-insecure-requests");
   });
 
-  it("med tilgangskode skal appen ikke indekseres av søkemotorer", async () => {
-    const h = await headersFor({ ARTSORAKEL_TILGANGSKODE: "kode-1234" });
-    expect(h["X-Robots-Tag"]).toBe("noindex, nofollow");
+  it("appen skal aldri indekseres av søkemotorer – uansett oppsett (privat testapp)", async () => {
+    for (const env of [{ ARTSORAKEL_TILGANGSKODE: "kode-1234" }, { ARTSORAKEL_TILGANGSKODE: "" }]) {
+      const h = await headersFor(env);
+      expect(h["X-Robots-Tag"]).toBe("noindex, nofollow, noarchive");
+    }
   });
 
   it("X-Powered-By er slått av og bildeoptimaliseringen er av", async () => {
